@@ -26,3 +26,18 @@
 .card button:hover {
     background-color: burlywood;
 }
+.navbar {
+    background-color: yellowgreen;
+    border style: solid;
+    border-width: 2px;
+    border-color: black;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+a:hover{
+    color: blue;
+}
