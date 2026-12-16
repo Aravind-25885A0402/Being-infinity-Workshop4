@@ -26,18 +26,224 @@
 .card button:hover {
     background-color: burlywood;
 }
+
 .navbar {
-    background-color: yellowgreen;
-    border style: solid;
-    border-width: 2px;
-    border-color: black;
-    border-radius: 20px;
-    overflow: hidden;
+    background: linear-gradient(90deg, #141e30, #243b55);
+    border: 2px solid #111;
+    border-radius: 15px;
+
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
-    padding: 10px 20px;
+
+    gap: 12px;
+    padding: 10px 18px;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
-a:hover{
-    color: blue;
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+
+    padding: 9px 14px;
+    border-radius: 9px;
+
+    transition: all 0.3s ease;
 }
+
+/* Hover effect */
+.navbar a:hover {
+    background-color: yellowgreen;
+    color: black;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Click effect */
+.navbar a:active {
+    transform: scale(0.92);
+    background-color: white;
+    color: black;
+}
+
+/* Keyboard focus */
+.navbar a:focus-visible {
+    outline: 3px solid yellowgreen;
+    outline-offset: 3px;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .navbar a {
+        font-size: 14px;
+        padding: 7px 10px;
+    }
+}
+
+/* Glowing lightning card */
+.card {
+    position: relative;
+    isolation: isolate;
+    border-radius: 20px;
+    background: #101827;
+    color: white;
+    padding: 25px;
+    z-index: 0;
+}
+
+/* Moving electric border */
+.card::before,
+.card::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 23px;
+    background: conic-gradient(
+        from var(--angle, 0deg),
+        transparent 0%,
+        #00eaff 15%,
+        #7b2cff 30%,
+        #ff00d4 45%,
+        transparent 60%,
+        #00eaff 75%,
+        transparent 100%
+    );
+    z-index: -1;
+    animation: lightning 4s linear infinite;
+}
+
+/* Outer glowing light */
+.card::after {
+    filter: blur(18px);
+    opacity: 0.8;
+}
+
+/* Rotation animation */
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes lightning {
+    from {
+        --angle: 0deg;
+    }
+    to {
+        --angle: 360deg;
+    }
+}
+
+/* Pause animation on hover */
+.card:hover::before,
+.card:hover::after {
+    animation-play-state: paused;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .card::before,
+    .card::after {
+        animation: none;
+    }
+}
+
+/* Futuristic AI background */
+body {
+    background:
+        radial-gradient(circle at 20% 30%, #111c42 0%, transparent 35%),
+        radial-gradient(circle at 80% 70%, #251044 0%, transparent 35%),
+        #050816;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Glowing navbar */
+.navbar {
+    background: rgba(10, 20, 45, 0.85);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(0, 234, 255, 0.4);
+    box-shadow: 0 0 20px rgba(0, 234, 255, 0.15);
+}
+
+/* Navbar hover */
+.navbar a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #00eaff;
+    text-shadow: 0 0 12px #00eaff;
+    transform: translateY(-3px);
+}
+
+/* Futuristic card */
+.card {
+    position: relative;
+    background: rgba(10, 18, 40, 0.95);
+    color: white;
+    border: 1px solid rgba(0, 234, 255, 0.3);
+    border-radius: 22px;
+    box-shadow:
+        0 0 15px rgba(0, 234, 255, 0.25),
+        0 0 45px rgba(125, 50, 255, 0.15);
+    animation: cardFloat 4s ease-in-out infinite;
+}
+
+/* Floating card */
+@keyframes cardFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Neon profile image */
+#user-image {
+    border: 3px solid #00eaff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #00eaff,
+                0 0 30px #753cff;
+}
+
+/* Neon buttons */
+button {
+    border: 1px solid #00eaff;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #101d40, #25205b);
+    color: white;
+    padding: 11px 18px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #00cfff, #7545ff);
+    box-shadow: 0 0 20px #00cfff;
+    transform: translateY(-3px);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Glowing text */
+.card h3 {
+    color: #00eaff;
+    text-shadow: 0 0 10px rgba(0, 234, 255, 0.5);
+}
+
