@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,19 +8,26 @@
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
-<div class="card">
-    <img src="g.png.png" alt="image">
-    <h3> Goutham </h3>
 
-    <p><input type="radio" name="gender"> male</p>
-    <p><input type="radio" name="gender"> female</p>
-    <button>Togle User </button>
-    <br>
-    <button>Random User</button>
+<div class="card">
+
+    <img src="g.png.png" alt="image" id="user-image">
+
+    <h3 id="user-name">John Doe</h3>
+
+    <p id="user-email">john.doe@example.com</p>
+
+    <p id="user-gender">male</p>
+
+    <button onclick="toggleUser()">Toggle User</button>
+
+    <br><br>
+
+    <button onclick="randomUser()">Random User</button>
+
 </div>
 
+<script src="index.js"></script>
 
-    <script src="index.js"></script>
-    
 </body>
 </html>
